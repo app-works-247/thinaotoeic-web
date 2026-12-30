@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chính sách quyền riêng tư — Thi Nào TOEIC</title>
+  <meta name="description" content="Chính sách quyền riêng tư của ứng dụng iOS Thi Nào TOEIC.">
+  <link rel="icon" type="image/png" href="../assets/icon-light.png">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <nav class="nav" aria-label="Điều hướng chính">
+        <a class="brand" href="../">
+          <picture>
+            <source srcset="../assets/icon-dark.png" media="(prefers-color-scheme: dark)">
+            <img src="../assets/icon-light.png" alt="Biểu tượng ứng dụng Thi Nào TOEIC">
+          </picture>
+          <span>Thi Nào TOEIC</span>
+        </a>
+        <div class="nav-links">
+          <a href="../">Trang chủ</a>
+          <a href="../support/">Hỗ trợ</a>
+          <a href="./" aria-current="page">Quyền riêng tư</a>
+          <a href="../terms/">Điều khoản</a>
+        </div>
+      </nav>
+      <h1>Chính sách quyền riêng tư</h1>
+      <p class="lead">Cập nhật lần cuối: 30/12/2026 · Dành cho ứng dụng iOS Thi Nào TOEIC</p>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <article class="prose-card">
+        <h2>1. Cam kết chung</h2>
+        <p>
+          <strong>Thi Nào TOEIC</strong> không thu thập dữ liệu cá nhân, không yêu cầu tạo tài khoản,
+          không hiển thị quảng cáo và không sử dụng bất kỳ SDK phân tích hay theo dõi hành vi bên thứ ba nào.
+        </p>
+
+        <h2>2. Dữ liệu lưu trên thiết bị</h2>
+        <ul>
+          <li><strong>Tiến độ học tập:</strong> lịch ôn từ vựng, sổ từ cá nhân, chuỗi ngày học, thời gian học và lịch sử bài thi thử được lưu cục bộ trên thiết bị bằng SwiftData.</li>
+          <li><strong>Tệp đề thi người dùng tự nhập (PDF/audio):</strong> nằm trong thư mục riêng của ứng dụng (<code>Application Support/Exams</code>), được đánh dấu loại trừ khỏi sao lưu iCloud và không gửi ra khỏi thiết bị.</li>
+          <li><strong>Đề thi tải về dùng offline:</strong> nằm trong thư mục riêng của ứng dụng (<code>Application Support/RemoteExams</code>), không vào sao lưu iCloud. Bộ nhớ đệm trực tuyến nằm trong thư mục cache của hệ thống và tự dọn khi vượt 150 MB.</li>
+          <li><strong>Thông báo nhắc học:</strong> sử dụng thông báo cục bộ (Local Notifications) trên máy, không gửi push notification qua máy chủ.</li>
+        </ul>
+
+        <h2>3. Kết nối mạng</h2>
+        <p>
+          Khi bạn chủ động mở <strong>Kho đề</strong> hoặc tải đề/luyện tập trực tuyến, ứng dụng chỉ gửi yêu cầu
+          HTTPS đến máy chủ phân phối học liệu (Cloudflare) để tải danh mục đề, tệp JSON câu hỏi, hình ảnh WebP
+          và âm thanh MP3. Ứng dụng không gửi tên, email, danh bạ, vị trí hay lịch sử học tập của bạn lên máy chủ này.
+        </p>
+
+        <h2>4. Quyền truy cập API hệ thống (Required Reason APIs)</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Loại API</th>
+              <th>Mã lý do</th>
+              <th>Mục đích sử dụng</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>UserDefaults</td>
+              <td><code>CA92.1</code></td>
+              <td>Lưu cài đặt học tập cá nhân (mục tiêu điểm, trình độ, giờ nhắc học, tốc độ đọc).</td>
+            </tr>
+            <tr>
+              <td>Disk Space</td>
+              <td><code>E174.1</code></td>
+              <td>Kiểm tra dung lượng trống trước khi chép hoặc tải bộ đề thi offline về máy.</td>
+            </tr>
+            <tr>
+              <td>File Timestamp</td>
+              <td><code>C617.1</code></td>
+              <td>Xác định thời điểm truy cập file trong bộ nhớ đệm trực tuyến để tự dọn file cũ nhất (LRU).</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2>5. Xoá dữ liệu</h2>
+        <p>
+          Bạn có thể xoá từng bộ đề đã tải về trong mục <strong>Luyện tập → Kho đề → Dung lượng</strong>
+          (không ảnh hưởng lịch sử điểm), hoặc xoá toàn bộ dữ liệu học và tệp đã nhập trong
+          <strong>Cài đặt → Xoá dữ liệu học</strong>.
+        </p>
+
+        <h2>6. Liên hệ</h2>
+        <p>
+          Nếu có câu hỏi về quyền riêng tư, vui lòng mở mục liên hệ tại trang <a href="../support/">Hỗ trợ</a>.
+        </p>
+
+        <div class="note-box">
+          <strong>English Summary (for App Store Review):</strong>
+          Thi Nào TOEIC does not collect, track, or share personal data with third parties. No account or login is required.
+          All study progress, vocabulary notebooks, exam attempts, and user-imported PDF/audio files remain locally on the user's device.
+          Network requests are made solely over HTTPS to fetch optional exam content (JSON, WebP images, MP3 audio) requested by the user.
+          Users can delete all local data at any time via <em>Settings → Xoá dữ liệu học</em>.
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-row">
+        <div><strong>Thi Nào TOEIC</strong> · app-works-247</div>
+        <div class="footer-links">
+          <a href="../">Trang chủ</a>
+          <a href="../support/">Hỗ trợ</a>
+          <a href="./">Chính sách quyền riêng tư</a>
+          <a href="../terms/">Điều khoản sử dụng</a>
+        </div>
+      </div>
+      <p class="disclaimer">
+        TOEIC là nhãn hiệu đã đăng ký của ETS. Ứng dụng này không do ETS phát hành, tài trợ hay xác nhận.
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
