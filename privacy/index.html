@@ -36,8 +36,9 @@
       <article class="prose-card">
         <h2>1. Cam kết chung</h2>
         <p>
-          <strong>Thi Nào TOEIC</strong> không thu thập dữ liệu cá nhân, không yêu cầu tạo tài khoản,
-          không hiển thị quảng cáo và không sử dụng bất kỳ SDK phân tích hay theo dõi hành vi bên thứ ba nào.
+          <strong>Thi Nào TOEIC</strong> không yêu cầu tạo tài khoản, không hiển thị quảng cáo và không sử dụng
+          bất kỳ SDK phân tích hay theo dõi hành vi bên thứ ba nào. Ứng dụng không bán hoặc chia sẻ dữ liệu người
+          dùng cho mục đích quảng cáo hay theo dõi (<em>tracking</em>).
         </p>
 
         <h2>2. Dữ liệu lưu trên thiết bị</h2>
@@ -48,12 +49,32 @@
           <li><strong>Thông báo nhắc học:</strong> sử dụng thông báo cục bộ (Local Notifications) trên máy, không gửi push notification qua máy chủ.</li>
         </ul>
 
-        <h2>3. Kết nối mạng</h2>
-        <p>
-          Khi bạn chủ động mở <strong>Kho đề</strong> hoặc tải đề/luyện tập trực tuyến, ứng dụng chỉ gửi yêu cầu
-          HTTPS đến máy chủ phân phối học liệu (Cloudflare) để tải danh mục đề, tệp JSON câu hỏi, hình ảnh WebP
-          và âm thanh MP3. Ứng dụng không gửi tên, email, danh bạ, vị trí hay lịch sử học tập của bạn lên máy chủ này.
-        </p>
+        <h2>3. Kết nối mạng, Tính năng AI &amp; Đồng bộ tuỳ chọn</h2>
+        <ul>
+          <li>
+            <strong>Tải học liệu qua Cloudflare:</strong> Khi bạn mở <em>Kho đề luyện tập</em> hoặc luyện từng Part,
+            ứng dụng gửi yêu cầu HTTPS để tải tệp JSON câu hỏi, hình ảnh WebP và âm thanh MP3 (không gửi thông tin cá nhân).
+          </li>
+          <li>
+            <strong>Tính năng AI tuỳ chọn (Cloudflare Workers AI):</strong> Chỉ khi bạn chủ động bấm các nút
+            <em>Giải thích bằng AI</em>, <em>Tra nghĩa bằng AI</em>, <em>Chấm bài viết</em>, <em>Chấm bài nói</em>
+            hoặc bật <em>Giọng đọc tự nhiên (AI)</em>, nội dung bạn chọn (câu hỏi, từ cần tra, đoạn văn viết, hoặc
+            bản ghi âm bài nói) mới được gửi qua HTTPS lên Cloudflare Workers AI để xử lý và trả kết quả.
+            Bản ghi âm luyện nói được xử lý tạm thời để gỡ băng và chấm điểm, <strong>không được lưu lại</strong> trên máy chủ.
+            Âm thanh TTS và kết quả giải thích/tra từ chung được lưu đệm ẩn danh trên máy chủ để tăng tốc độ.
+          </li>
+          <li>
+            <strong>Đồng bộ đa thiết bị tuỳ chọn (Cloudflare D1):</strong> Mặc định mọi tiến độ chỉ lưu trên máy bạn.
+            Chỉ khi bạn chủ động tạo hoặc nhập <em>Mã đồng bộ 24 ký tự</em> trong <em>Cài đặt → Đồng bộ giữa các thiết bị</em>,
+            dữ liệu tiến độ học tập (lịch ôn từ, sổ từ, chuỗi ngày học, lịch sử đề, ghi chú đoạn văn và mục tiêu điểm)
+            mới được sao lưu ẩn danh trên Cloudflare D1 theo mã đó — không cần email, số điện thoại hay tài khoản.
+          </li>
+          <li>
+            <strong>Góp ý &amp; Yêu cầu tính năng tuỳ chọn (Cloudflare D1):</strong> Khi bạn chủ động gửi đề xuất trong
+            <em>Cài đặt → Yêu cầu thêm chức năng</em>, chỉ nội dung bạn nhập (kèm phiên bản ứng dụng/iOS và email liên hệ nếu bạn điền)
+            được gửi lên máy chủ để cải thiện sản phẩm.
+          </li>
+        </ul>
 
         <h2>4. Quyền truy cập API hệ thống (Required Reason APIs)</h2>
         <table>
@@ -86,8 +107,10 @@
         <h2>5. Xoá dữ liệu</h2>
         <p>
           Bạn có thể xoá từng bộ đề đã tải về trong mục <strong>Luyện tập → Kho đề → Dung lượng</strong>
-          (không ảnh hưởng lịch sử điểm), hoặc xoá toàn bộ dữ liệu học và tệp đã nhập trong
+          (không ảnh hưởng lịch sử điểm), hoặc xoá toàn bộ dữ liệu học và tệp đã nhập trên máy trong
           <strong>Cài đặt → Xoá dữ liệu học</strong>.
+          Nếu đã bật đồng bộ đa thiết bị, bạn có thể xoá vĩnh viễn bản sao lưu trên máy chủ bất kỳ lúc nào ngay trong app tại
+          <strong>Cài đặt → Đồng bộ giữa các thiết bị → Xoá dữ liệu trên đám mây</strong>.
         </p>
 
         <h2>6. Liên hệ</h2>
@@ -99,10 +122,16 @@
 
         <div class="note-box">
           <strong>English Summary (for App Store Review):</strong>
-          Thi Nào TOEIC does not collect, track, or share personal data with third parties. No account or login is required.
-          All study progress, vocabulary notebooks, exam attempts, and user-imported PDF/audio files remain locally on the user's device.
-          Network requests are made solely over HTTPS to fetch optional exam content (JSON, WebP images, MP3 audio) requested by the user.
-          Users can delete all local data at any time via <em>Settings → Xoá dữ liệu học</em>.
+          Thi Nào TOEIC requires no account or login, shows no ads, and performs no third-party tracking or analytics.
+          By default, all study progress and imported files remain locally on the device.
+          When the user explicitly invokes optional AI features (Cloudflare Workers AI: explanation, dictionary lookup,
+          writing grading, speaking transcription/grading, or neural TTS), only the user-submitted text or audio clip
+          is sent over HTTPS for processing (App Functionality, not linked to identity, not used for tracking). Speaking
+          audio clips are processed transiently and are not stored on the server.
+          Optional cross-device progress sync (Cloudflare D1) is strictly opt-in using an anonymous 24-character sync code.
+          Optional in-app feature requests store only the text the user submits (plus optional contact email and app/OS version) to improve the app.
+          Users can permanently delete local data via <em>Settings → Xoá dữ liệu học</em> and permanently delete synced
+          cloud data via <em>Settings → Đồng bộ giữa các thiết bị → Xoá dữ liệu trên đám mây</em>.
         </div>
       </article>
     </div>

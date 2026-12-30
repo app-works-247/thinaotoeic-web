@@ -77,6 +77,25 @@
               đề đã nhập và các đề đã tải về (không thể hoàn tác).
             </p>
           </div>
+
+          <div class="faq-item">
+            <h3>Làm sao đồng bộ tiến độ giữa iPhone và iPad (hoặc xoá dữ liệu đám mây)?</h3>
+            <p>
+              Vào <strong>Cài đặt → Đồng bộ giữa các thiết bị</strong>, tạo mã đồng bộ 24 ký tự trên máy đầu tiên
+              rồi dán mã đó trên thiết bị còn lại (không cần đăng ký tài khoản). Để xoá vĩnh viễn bản sao lưu trên
+              Cloudflare D1, bấm <strong>Xoá dữ liệu trên đám mây</strong> ngay tại màn đó.
+            </p>
+          </div>
+
+          <div class="faq-item">
+            <h3>Giọng đọc AI và chấm bài Nói/Viết hoạt động như thế nào?</h3>
+            <p>
+              Giọng đọc AI tự nhiên được lưu đệm trên máy (tối đa 80 MB) và tự chuyển về giọng có sẵn của iPhone
+              khi mất mạng hoặc tắt trong Cài đặt. Khi bạn bấm <strong>Chấm bài nói bằng AI</strong> hoặc
+              <strong>Chấm bài bằng AI</strong> (Writing), bài làm được gửi qua HTTPS tới Cloudflare Workers AI
+              để nhận xét và gợi ý câu mẫu; bản ghi âm không được lưu lại trên máy chủ.
+            </p>
+          </div>
         </div>
       </section>
 
